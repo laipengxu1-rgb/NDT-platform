@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data permissions &amp; credits · NDT</title>
+<link rel="icon" href="ndt.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;src:url(vendor/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#0d1926;color:#dfebf6;font:16px/1.65 Inter,system-ui,sans-serif}
+main{max-width:830px;margin:auto;padding:30px clamp(20px,5vw,50px) 60px}nav,nav a:first-child{display:flex;align-items:center;gap:10px}
+nav{justify-content:space-between;border-bottom:1px solid #304052;padding-bottom:22px;font-size:14px}nav a:first-child{font-size:23px;font-weight:750;letter-spacing:-1px;text-decoration:none;color:white}
+a{color:#ffd6ae;text-underline-offset:4px}a:hover,a:focus-visible{color:white}img{width:27px}h1,h2{line-height:1.18;color:white;text-wrap:balance}
+h1{letter-spacing:-.047em;font-size:clamp(36px,5.25vw,52px);margin:42px 0 23px}h2{font-size:21px;margin:32px 0 10px}p{margin:9px 0}
+aside{border-left:3px solid #ff925e;padding:12px 21px;background:#192b3d;color:white;font-weight:560}aside p+p{font-weight:400;color:#fbd7b4}
+section,footer{margin-top:38px;border-top:1px solid #304052}footer{padding-top:20px;display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+small{display:block;font-size:14px;color:#b1c5d6;margin-top:13px}[lang=zh-Hans]{line-height:1.83}
+</style>
+</head>
+<body><main>
+<nav><a href="./" aria-label="NDT home"><img src="ndt.svg" alt="">NDT</a><a href="#zh" lang="zh-Hans">中文说明 ↓</a></nav>
+<h1>Data permissions &amp; credits</h1>
+<aside><p>Using the nighttime light (NTL) data supplied here beyond viewing this demo requires prior written permission from the NDT project team.</p>
+<p lang="zh-Hans">除正常浏览演示外，使用本项目提供的夜间灯光（NTL）数据，须事先取得 NDT 项目团队的书面许可。</p></aside>
+<h2>What you can do here</h2>
+<p>Explore Hong Kong, adjust lighting in four study areas, compare scenarios and inspect exports for evaluation. You can save your lighting settings and exchange them with authorised participants. The site processes plan files locally. A plan may contain a selected area and light identifiers.</p>
+<h2>When to request permission</h2>
+<p>Ask before extracting, analysing, publishing, redistributing or training models on the NTL layer, its pixels, screenshots used as data or derived products. This covers academic, teaching, non-commercial and commercial use. Access to a public page, a file, a fork or an export does not grant permission to reuse the data.</p>
+<p>Contact the NDT team through the <span class="maintainer">publishing repository’s maintainer</span>. If Issues are enabled, use the title <strong>NTL permission request</strong>. Describe the layer, area, purpose, duration and intended outputs. Keep confidential details out of public issues. Wait for written approval and obtain any additional third-party permissions.</p>
+<section id="zh" lang="zh-Hans"><h2>使用范围与申请方式</h2>
+<p>你可以浏览地图、调整四个样区的照明、比较方案，并为评估本演示查看导出结果。你可以与获授权的参与者交换自己的方案设置。方案在浏览器本地读取，可能包含选区和光源编号。</p>
+<p>提取、分析、转载、再分发夜光图层及其像元、用作数据的截图或衍生成果，或将其用于模型训练，均须事先取得 NDT 项目团队的书面许可。学术研究、教学及其他非商业用途同样适用。公开访问、下载、复刻仓库或注明出处均不代表已获授权。</p>
+<p>请通过<span class="maintainer">发布仓库的维护者</span>联系 NDT 团队。若已开放 Issues，可用 <strong>NTL permission request</strong> 为标题，简述图层、区域、用途、使用期限与成果形式。请勿公开个人信息或保密内容。获得书面许可后方可按许可范围使用，涉及第三方权利时还须遵守相应条款。</p></section>
+<section><h2>Sources &amp; interpretation</h2>
+<p>SDGSAT-1 supplies the nightlight context. NDT-Full provides modelled window exposure. The building geometry draws on the <a href="https://portal.csdi.gov.hk/csdi-webpage/apidoc/3d-spatial-data-api">Hong Kong SAR Government Lands Department’s CSDI portal</a>. The Government and relevant organisations retain their intellectual property rights. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>.</p>
+<p>Modelled outdoor illuminance, activity weights and energy estimates support scenario comparisons. They cannot establish indoor exposure, individual behaviour, safety or compliance. The cover is an AI-generated illustration.</p>
+<small>These conditions preserve rights independently granted by law, hosting terms and third-party licences. Hosting providers may log requests. The demo has no shared discussion database.</small>
+<small lang="zh-Hans">模型估算用于情景比较，不能用于判定室内暴露、个人行为、安全或合规性。第三方许可、平台条款以及法律独立赋予的权利不受本声明限制。托管服务商可能记录访问请求。</small></section>
+<footer><a href="./">NDT home</a><a href="./LICENSE">Licence</a><a href="./NOTICE.md">Credits &amp; licences</a></footer>
+</main>
+<script>
+const site=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+const parts=location.pathname.split('/').filter(Boolean);
+if(site && parts.length<=2){
+  const repo=parts.length===2?parts[0]:location.hostname;
+  if(/^[a-z0-9._-]+$/i.test(repo))document.querySelectorAll('.maintainer').forEach(label=>{
+    const a=document.createElement('a');
+    a.href='https://github.com/'+site[1]+'/'+repo;
+    a.textContent=label.textContent;
+    label.replaceWith(a);
+  });
+}
+</script></body></html>
+

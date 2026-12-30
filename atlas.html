@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1828">
+<title>Hong Kong Atlas · NDT</title>
+<link rel="icon" href="ndt.svg" type="image/svg+xml">
+<link rel="preload" href="vendor/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./" aria-label="NDT home"><img src="ndt.svg" alt="">NDT</a>
+  <span class="title">Hong Kong Atlas</span>
+  <div class="nav">
+    <a id="studio" href="./?studio" title="Explore the four study areas in 3D">3D simulation <i data-icon="arrow"></i></a>
+  </div>
+</header>
+<main>
+  <section id="map" aria-label="Explore Hong Kong">
+    <canvas id="canvas" tabindex="0" aria-label="Hong Kong nightlight map. Drag to pan. Use plus or minus to zoom and arrow keys to pan."></canvas>
+    <div id="toolbox">
+      <div class="switch">
+        <button id="move" class="active" aria-pressed="true"><i data-icon="move"></i>Pan</button>
+        <button id="draw" aria-pressed="false"><i data-icon="select"></i>Select area</button>
+      </div>
+      <button id="toggle" aria-controls="layers" aria-expanded="false"><i data-icon="layers"></i>Layers</button>
+      <button id="reset" hidden><i data-icon="close"></i>Clear</button>
+    </div>
+    <div id="layers" hidden>
+      <label><input type="checkbox" data-layer="night" checked>SDGSAT-1 nightlight</label>
+      <label class="opacity">Opacity <input type="range" id="alpha" min="0" max="100" value="50"><output id="percent">50%</output></label>
+      <label><input type="checkbox" data-layer="districts" checked>District boundaries</label>
+      <label><input type="checkbox" data-layer="labels" checked>Place names</label>
+      <label><input type="checkbox" data-layer="areas" checked>Simulation areas</label>
+      <div>Street detail · zoom in</div>
+      <label><input type="checkbox" data-layer="footprints" checked>Building outlines</label>
+      <label><input type="checkbox" data-layer="windows" checked>Window illuminance</label>
+      <label><input type="checkbox" data-layer="lamps" checked>Streetlights</label>
+      <label><input type="checkbox" data-layer="signs" checked>Signs / billboards</label>
+      <label><input type="checkbox" data-layer="shops" checked>Storefronts</label>
+    </div>
+    <div class="zoom"><button id="home" title="Hong Kong overview" aria-label="Hong Kong overview"><i data-icon="home"></i></button><button id="plus" aria-label="Zoom in"><i data-icon="plus"></i></button><button id="minus" aria-label="Zoom out"><i data-icon="minus"></i></button></div>
+    <div id="bearing">N<svg viewBox="0 0 20 23" aria-hidden="true"><path d="M10 2v14L2 21Z" fill="white"/><path d="M10 2v14l8 5Z" fill="#ff672e"/></svg></div>
+    <div id="tip" role="status" hidden></div>
+    <div id="tooltip" hidden></div>
+    <div id="legend">
+      <div id="keyText">Satellite nightlight</div>
+      <div id="gradient"></div>
+      <div id="ticks"><span>Dimmer</span><span>Brighter</span></div>
+    </div>
+    <div id="scale"></div>
+    <div id="credit"><a href="./terms.html" target="_blank" rel="noopener">SDGSAT-1 · NTL permission</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+  </section>
+  <aside id="results">
+    <div id="summary">
+      <div class="eyebrow"><span class="dot"></span><span id="scope">Citywide baseline</span><button id="fit" hidden>Fit area <i data-icon="fit"></i></button></div>
+      <h1 id="location">Hong Kong</h1>
+      <p id="caption">18 districts · Modelled window illuminance</p>
+      <div class="measures">
+        <div><strong id="mean">–</strong><span>Mean illuminance</span></div>
+        <div><strong id="over">–</strong><span>Above 25 lx</span></div>
+      </div>
+      <p id="baseNote" aria-live="polite">Loading window records…</p>
+    </div>
+    <section id="changes" hidden></section>
+    <section id="choices">
+      <h2>Simulate a neighbourhood</h2>
+      <p>Choose a study area or draw a box on the map.</p>
+      <div id="sites"></div>
+    </section>
+    <section id="sources">
+      <div class="heading"><h2>Light sources</h2><strong id="total">–</strong></div>
+      <div id="bar"></div>
+      <div id="rows"></div>
+    </section>
+    <section id="export">
+      <div class="download"><select id="format" aria-label="Data to download"><option value="windows">Window records</option><option value="summary">Area summary</option><option value="sources">Light sources</option></select><button id="csv"><i data-icon="download"></i>Export CSV</button></div>
+      <p id="progress" role="status" hidden></p>
+    </section>
+    <details><summary>Methods &amp; coverage</summary><p>Means include every modelled window receiver inside the box, including zero readings. The threshold is strictly above 25 lx. A missing record has no value. Satellite brightness is shown for context only.</p><p>Street detail shows original receiver positions and light centres. Stacked windows may overlap. Open a study area to inspect individual façades in 3D. Lighting changes are modelled within four 460 m × 460 m areas.</p><p>Source positions and selections use WGS84 longitude and latitude. The atlas includes 1,406,413 modelled window illuminance records. Overlapping points remain separate in statistics and CSV exports.</p></details>
+  </aside>
+</main>
+<dialog id="large"><h2>Large selection</h2><p id="warning"></p><form method="dialog"><button value="cancel">Redraw</button><button value="ok">Continue</button></form></dialog>
+<script type="module" src="atlas.js"></script>
+</body>
+</html>

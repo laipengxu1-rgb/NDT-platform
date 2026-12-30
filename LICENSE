@@ -1,0 +1,63 @@
+NDT Hong Kong Night Lab
+Limited demonstration licence and data-use conditions · Version 1.0
+
+1. Scope and permitted evaluation
+
+This notice covers project-specific software, interface design, edited materials,
+models and data in this distribution to the extent controlled by their rights
+holders. The rights holders reserve all rights except those expressly granted
+below. The NDT project team handles permission requests.
+
+You may view the authorised demonstration, run a local copy for personal
+evaluation, interact with its maps, compare scenarios and inspect built-in
+exports for that evaluation. You may exchange your own scenario settings with
+authorised participants. Keep these notices intact. The licence is non-exclusive
+and non-transferable. It does not grant a general open-source or open-data licence.
+
+2. Nighttime light (NTL) data
+
+Any use of the NTL data supplied through this project beyond viewing the
+demonstration as intended requires PRIOR WRITTEN PERMISSION FROM THE NDT
+PROJECT TEAM. This includes the processed nightlight layer, its pixel values,
+tiles, extracts and derivatives, including values recovered from screenshots.
+The requirement covers academic and non-commercial use, teaching, publication,
+analysis, machine learning, redistribution and commercial use. A citation,
+public URL, clone, fork, download or technical ability to access a file does
+not grant this permission. Any separate permissions required by upstream
+rights holders must also be obtained.
+
+3. Other project materials
+
+Unless separately authorised in writing, no permission is granted to extract
+or redistribute the project datasets, republish the site, reuse project code or
+models in another product, train a model on project materials or publish
+exports outside the evaluation. An authorised deployment must preserve the
+notices and applicable third-party credits. Permission requests should identify
+the requested material, purpose, audience, duration and planned outputs.
+
+4. Independent rights
+
+These conditions do not limit rights conferred by applicable law, rights
+granted independently by third parties, or rights that apply under the hosting
+platform's terms, including applicable GitHub viewing and forking rights.
+Third-party software and data, including OpenStreetMap data, retain their
+respective licences. This notice makes no claim to independently obtained
+satellite imagery or open data. See NOTICE.md for sources and licence links.
+
+5. Limitations
+
+The demonstration is provided as is to the extent allowed by applicable law.
+Its model estimates are for exploration. They carry no guarantee of accuracy,
+fitness for a particular purpose, regulatory compliance or safety. The rights
+holders disclaim liability to the extent permitted by applicable law.
+
+中文使用提示
+
+本项目允许在授权范围内浏览演示、在本地评估、比较方案及查看演示导出。
+除正常浏览演示外，使用本项目提供的任何夜间灯光（NTL）数据、处理后的夜光
+图层、像元、切片、提取结果或其衍生成果，均须事先取得 NDT 项目团队的书面许可。
+学术研究、教学和其他非商业用途同样适用。网页公开、下载、克隆、复刻仓库或
+注明出处均不代表已获数据使用许可。涉及第三方权利时还须遵守原有许可。
+本声明不限制依法享有的权利、平台条款授予的权利或第三方独立授予的权利。
+完整许可范围、申请方式及来源见 terms.html 和 NOTICE.md。
+

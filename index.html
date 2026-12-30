@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a29">
+<title>NDT · Hong Kong Night Lab</title>
+<link rel="icon" href="ndt.svg" type="image/svg+xml">
+<link rel="preload" href="vendor/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./main.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<section id="cover" aria-labelledby="coverTitle">
+  <img class="skyline" src="harbour.png" alt="Seen from an upper-floor bedroom, a bright screen faces the window above a busy restaurant. A resident shields her eyes. Far below, a taxi passes on the wet road to Victoria Harbour." fetchpriority="high">
+  <div class="mast">
+    <div class="wordmark"><img src="ndt.svg" alt="">NDT</div>
+    <span>Nighttime Digital Twin</span>
+    <a class="atlasLink" href="./atlas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>Explore Hong Kong</a>
+    <button id="about"><span>About the project</span><i data-icon="info"></i></button>
+  </div>
+  <h1 id="coverTitle">Hong Kong<br>after dark<span>.</span></h1>
+  <div class="invitation">
+    <p>Which lights should stay on after midnight?</p>
+    <button id="midnight" disabled>Try switching off video screens <i data-icon="arrow"></i></button>
+    <div>
+      <button id="start">Start simulation <i data-icon="arrow"></i></button>
+      <button id="explore"><i data-icon="cube"></i>Explore in 3D</button>
+    </div>
+  </div>
+  <section id="districtMap" aria-label="Choose a district">
+    <button class="areaHead" aria-expanded="false" aria-controls="coast"><i data-icon="location"></i><span>Study area</span><b id="pickedArea">Tsim Sha Tsui</b><i data-icon="down"></i></button>
+    <div class="coast" id="coast">
+      <span class="water">Victoria Harbour</span>
+      <button data-area="tst" class="on" aria-pressed="true">Tsim Sha Tsui</button>
+      <button data-area="jordan" aria-pressed="false">Jordan</button>
+      <button data-area="cwb" aria-pressed="false">Causeway Bay</button>
+      <button data-area="wanchai" aria-pressed="false">Wan Chai</button>
+    </div>
+  </section>
+  <a class="dataNotice" href="./terms.html" target="_blank" rel="noopener">NTL data reuse requires written permission ↗</a>
+</section>
+<main id="work" inert>
+  <section id="map" aria-label="Interactive Hong Kong lighting map">
+    <div id="scene"></div>
+    <div id="reading" hidden></div>
+    <div class="mapTop">
+      <div class="site tools">
+        <button class="brand" id="backHome" aria-label="NDT home"><img src="ndt.svg" alt="">NDT</button>
+        <label class="district"><select id="area" aria-label="Study area"><option value="tst">Tsim Sha Tsui</option><option value="jordan">Jordan</option><option value="cwb">Causeway Bay</option><option value="wanchai">Wan Chai</option></select><i data-icon="down"></i></label>
+      </div>
+      <div id="layers" class="segmented tools">
+        <button data-layer="night" class="on">Night view</button><button data-layer="routes">Routes</button><button data-layer="homes">Windows</button><button data-layer="sources">Lights</button>
+      </div>
+      <div class="tools segmented" id="perspective"><button id="flat">2D</button><button id="three" class="on">3D</button></div>
+      <button id="expand" class="tools" title="Expand map" aria-label="Expand map"><i data-icon="expand"></i></button>
+      <button id="design" class="solid"><span>Design lighting</span><i data-icon="arrow"></i></button>
+    </div>
+    <div class="cam tools">
+      <button id="home" title="Reset camera" aria-label="Reset camera"><i data-icon="home"></i></button>
+      <button id="in" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+      <button id="out" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+    </div>
+    <div id="north">N<div></div></div>
+    <section id="windowTools" hidden aria-label="Window display">
+      <div class="segmented" id="windowModes">
+        <button data-filter="all">All NDT</button><button data-filter="homes">Homes</button><button data-filter="inferred">Estimated</button>
+      </div>
+      <button id="xray" aria-pressed="false" title="Show windows through walls">X-ray</button>
+    </section>
+    <div class="mapFoot">
+      <div class="mapKey">
+        <div id="legend"></div>
+        <label class="glass">Building transparency <output id="glassValue" for="glass">25%</output>
+          <input id="glass" type="range" min="0" max="100" step="1" value="25">
+        </label>
+      </div>
+      <button id="add" class="tools"><i data-icon="plus"></i><span>Place a light</span></button>
+    </div>
+    <div id="tip" role="status" hidden></div>
+    <div id="loading">Building the night map…</div>
+    <div id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · HK Lands Department · <a href="./terms.html" target="_blank" rel="noopener">Data terms</a></div>
+  </section>
+  <section class="timebar">
+    <button id="play" title="Play time periods" aria-label="Play time periods"><i data-icon="play"></i></button>
+    <div class="clock"><strong id="clock">18:00</strong><small>HKT</small></div>
+    <div class="periods" id="periods">
+      <button data-time="0" class="on">Evening<span>18 – 22</span></button>
+      <button data-time="1">Late night<span>22 – 00</span></button>
+      <button data-time="2">Overnight<span>00 – 06</span></button>
+    </div>
+  </section>
+  <aside class="panel">
+    <nav class="mainHead">
+      <button id="method"><i data-icon="info"></i>Methods</button>
+      <button id="board"><i data-icon="download"></i>Plan files</button>
+      <button id="compare"><i data-icon="compare"></i>Compare</button>
+    </nav>
+    <div id="steps">
+      <button data-step="0" class="on"><b>01</b>Plan</button>
+      <button data-step="1"><b>02</b>Adjust</button>
+      <button data-step="2"><b>03</b>Impact</button>
+    </div>
+    <div id="panelScroll">
+      <div class="panelHead"><h2 id="stepTitle">Choose a plan</h2><button id="settings" title="Targets, power & tariff" aria-label="Targets, power and tariff"><i data-icon="settings"></i></button></div>
+      <div id="selection" hidden></div>
+      <section id="chooseStage">
+        <p class="intro">Choose a plan for streets, homes or shops. Adjust individual lights, then compare the trade-offs.</p>
+        <div id="choices"></div>
+      </section>
+      <section id="editStage" hidden>
+        <div class="rowhead"><h3 id="editing"></h3><button id="reset">Reset to baseline</button></div>
+        <p class="intro" id="description"></p>
+        <div id="sliders"></div>
+        <p class="hint" id="override"></p>
+        <button id="localEdits" hidden>Review individual lights <i data-icon="arrow"></i></button>
+      </section>
+      <section id="outcomes" hidden>
+        <p class="intro" id="timeLabel"></p>
+        <div id="distribution"></div>
+        <div id="metrics"></div>
+        <p class="hint" id="sample"></p>
+        <button id="details">View all trade-offs <i data-icon="arrow"></i></button>
+      </section>
+      <section id="quickStats" aria-label="Live results"></section>
+      <div class="segmented" id="mapView">
+        <button data-view="base">Baseline</button><button data-view="proposal" class="on">Proposal</button><button data-view="delta">Change</button>
+      </div>
+    </div>
+    <footer class="actions">
+      <button id="undo" title="Undo last edit" aria-label="Undo last edit"><i data-icon="undo"></i></button>
+      <button id="next" class="solid">Adjust lighting <i data-icon="arrow"></i></button>
+      <button id="publish" class="solid" hidden>Save plan <i data-icon="arrow"></i></button>
+    </footer>
+  </aside>
+</main>
+<dialog id="modal" class="modal"><div class="dialogHead"><h2></h2><button id="close" aria-label="Close">×</button></div><section id="modalBody"></section></dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

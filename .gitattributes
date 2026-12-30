@@ -1,0 +1,8 @@
+* text=auto
+*.ndt binary
+*.wasm binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.gif binary
+
