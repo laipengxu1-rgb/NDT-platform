@@ -16,7 +16,7 @@ svg{display:block;width:18px;height:18px}
 [hidden]{display:none!important}
 
 /* Opening view */
-#cover{position:fixed;inset:0;z-index:20;isolation:isolate;color:#fffdf4;background:#0b1424;overflow:hidden;--bottomEdge:clamp(40px,7.1vh,94px);transition:opacity .48s ease,visibility .48s}
+#cover{position:fixed;inset:0;z-index:20;isolation:isolate;color:#fffdf4;background:#0b1424;overflow:hidden;--bottomEdge:clamp(52px,7.1vh,94px);transition:opacity .48s ease,visibility .48s}
 #cover.closed{opacity:0;visibility:hidden;pointer-events:none}
 .skyline,#cover:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .skyline{object-fit:cover;object-position:83% 37%;animation:settle 2s cubic-bezier(.22,.61,.36,1) both}
@@ -363,7 +363,6 @@ svg{display:block;width:18px;height:18px}
  .wordmark{font-size:24px;gap:7px}
  .wordmark img{width:22px}
  #about{font-size:12px;gap:7px}
- #cover{--bottomEdge:max(25px,5vh)}
  .skyline{object-position:65% center}
  #cover:after{background:linear-gradient(180deg,#0714296b 0%,#07142918 37%,#09152812 48%,#040c1bd6 100%)}
  #districtMap{bottom:var(--bottomEdge);left:var(--edge);right:var(--edge);width:auto;background:none;border:0;border-radius:0;border-top:1px solid #fff6;backdrop-filter:none}
@@ -420,7 +419,7 @@ svg{display:block;width:18px;height:18px}
  .metric strong{font-size:14px}
 }
 @media(max-height:570px) and (orientation:landscape){
- #cover{--bottomEdge:16px;--edge:4vw}
+ #cover{--bottomEdge:40px;--edge:4vw}
  .mast{top:10px}
  .mast>span{display:none}
  .invitation{width:54vw;bottom:24px}
@@ -434,10 +433,31 @@ svg{display:block;width:18px;height:18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
-.dataNotice{position:absolute;left:var(--edge);bottom:clamp(7px,2.25vh,28px);font-size:clamp(11px,.8vw,13px);line-height:1.35;color:#d1dce9;text-underline-offset:3px;text-decoration-color:#ccd7e577;text-shadow:0 1px 4px #061221}
+.coverFoot{position:absolute;inset:auto var(--edge) clamp(8px,1.6vh,26px);display:flex;align-items:flex-end;justify-content:space-between;gap:5px 12px;font-size:clamp(11px,.8vw,13px);line-height:1.4;color:#dbe4ee;text-shadow:0 1px 3px #061221,0 0 7px #061221}
+.teamCredit{text-align:right}
+.investigators{display:flex;gap:12px;font-weight:550;color:#fffdf4;margin-bottom:2px}
+.investigators small{font-size:inherit;font-weight:400;color:#dbe4ee}
+.dataNotice{color:inherit;text-underline-offset:3px;text-decoration-color:#ccd7e577}
 .dataNotice:hover,.dataNotice:focus-visible{color:white;text-decoration-color:currentColor}
 #credit a{pointer-events:auto;color:inherit;text-underline-offset:2px}
-@media(max-height:500px){.dataNotice{bottom:2px;font-size:10px}}
+@media(max-width:760px){
+ #cover{--bottomEdge:70px}
+ .investigators{justify-content:space-between;gap:6px}
+ .investigators small{display:block}
+ .teamCredit{font-size:clamp(10px,2.9vw,11px);text-align:left}
+}
+@media(max-height:570px) and (orientation:landscape){
+ .coverFoot{bottom:3px;font-size:10px}
+}
+@media(max-width:760px) and (max-height:570px) and (orientation:landscape){
+ #cover{--bottomEdge:54px}
+ .invitation{max-width:calc(100% - 2 * var(--edge) - 261px)}
+ .teamCredit{font-size:10px}
+}
+@media(max-width:720px) and (orientation:portrait), (max-width:720px) and (min-height:571px){
+ #cover{--bottomEdge:79px}
+ .coverFoot{flex-direction:column-reverse;align-items:stretch;bottom:7px}
+}
 
 /* Keep the screen, the two restaurant floors and the resident in one view. */
 @media(max-aspect-ratio:3/2){
@@ -466,7 +486,7 @@ svg{display:block;width:18px;height:18px}
 }
 @media(max-height:570px) and (orientation:landscape){
  #coverTitle{font-size:min(10.5vh,6.5vw);bottom:128px}
- #cover:after{background:radial-gradient(ellipse 55% 65% at 7% 94%,#061125f2 14%,#061127cc 56%,transparent 94%),linear-gradient(#0611248c,transparent 20%)}
+ #cover:after{background:radial-gradient(ellipse 55% 65% at 7% 94%,#061125f2 14%,#061127cc 56%,transparent 94%),linear-gradient(#0611248c,transparent 20%,transparent 72%,#061124cf)}
  .mast .atlasLink{font-size:12px;padding:6px 9px}
  #midnight{height:24px;font-size:12px;margin-top:0}
 }
